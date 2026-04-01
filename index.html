@@ -3,31 +3,111 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive Restaurant Menu</title>
+  <title>Krusty Krab Menu</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="hero">
-    <h1>Sunrise Bistro</h1>
-    <p>Fresh food for every part of your day</p>
+
+  <!-- Full-page rope SVG overlay -->
+  <svg id="rope-overlay" xmlns="http://www.w3.org/2000/svg"
+    style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:999;" aria-hidden="true">
+  </svg>
+
+  <header class="hero" id="hero">
+    <h1>Krusty Krab</h1>
+    <p><em>Come spend your money here!</em></p>
   </header>
 
-  <section class="menu-controls">
-    <button class="menu-btn" data-category="breakfast">Breakfast</button>
+  <section class="menu-controls" id="controls">
+    <button class="menu-btn active" data-category="breakfast">Breakfast</button>
     <button class="menu-btn" data-category="lunch">Lunch</button>
     <button class="menu-btn" data-category="brunch">Brunch</button>
     <button class="menu-btn" data-category="dinner">Dinner</button>
+    <button class="menu-btn" data-category="dessert">Dessert</button>
     <button class="menu-btn" data-category="happyHour">Happy Hour</button>
     <button class="menu-btn" data-category="drinks">Drinks</button>
   </section>
 
-  <main class="menu-section">
+  <main class="menu-section" id="menu-board">
     <h2 id="menu-title">Menu</h2>
-    <div id="menu-display">
-      <p>Select a category to view menu items.</p>
-    </div>
+    <div id="menu-display"></div>
   </main>
 
   <script src="script.js"></script>
+  <script>
+    function makeCatenary(x1, y1, x2, y2, sag) {
+      return `M ${x1} ${y1} C ${x1} ${y1 + sag}, ${x2} ${y2 - sag * 0.1}, ${x2} ${y2}`;
+    }
+
+    function addRope(svg, x1, y1, x2, y2, sag) {
+      const d = makeCatenary(x1, y1, x2, y2, sag);
+      // base dark rope
+      const base = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      base.setAttribute('d', d);
+      base.setAttribute('fill', 'none');
+      base.setAttribute('stroke', '#4a2a0a');
+      base.setAttribute('stroke-width', '5');
+      base.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(base);
+      // highlight strand for texture
+      const hi = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      hi.setAttribute('d', d);
+      hi.setAttribute('fill', 'none');
+      hi.setAttribute('stroke', '#9B6E3C');
+      hi.setAttribute('stroke-width', '2');
+      hi.setAttribute('stroke-linecap', 'round');
+      hi.setAttribute('stroke-dasharray', '5 9');
+      svg.appendChild(hi);
+    }
+
+    function addNail(svg, x, y) {
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', '6');
+      c.setAttribute('fill', '#999'); c.setAttribute('stroke', '#444'); c.setAttribute('stroke-width', '1.5');
+      svg.appendChild(c);
+      // shine dot
+      const s = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      s.setAttribute('cx', x - 2); s.setAttribute('cy', y - 2); s.setAttribute('r', '2');
+      s.setAttribute('fill', '#ccc');
+      svg.appendChild(s);
+    }
+
+    function drawRopes() {
+      const svg = document.getElementById('rope-overlay');
+      svg.innerHTML = '';
+
+      const hero     = document.getElementById('hero').getBoundingClientRect();
+      const controls = document.getElementById('controls').getBoundingClientRect();
+      const menu     = document.getElementById('menu-board').getBoundingClientRect();
+
+      // nail attachment points (corner of each board)
+      const pts = {
+        heroL:  { x: hero.left + 22,      y: hero.bottom - 10 },
+        heroR:  { x: hero.right - 22,     y: hero.bottom - 10 },
+        ctrlL:  { x: controls.left + 22,  y: controls.top + 16 },
+        ctrlR:  { x: controls.right - 22, y: controls.top + 16 },
+        ctrlL2: { x: controls.left + 22,  y: controls.bottom - 8 },
+        ctrlR2: { x: controls.right - 22, y: controls.bottom - 8 },
+        menuL:  { x: menu.left + 22,      y: menu.top + 14 },
+        menuR:  { x: menu.right - 22,     y: menu.top + 14 },
+      };
+
+      const sag1 = Math.max((controls.top - hero.bottom) * 0.55, 14);
+      const sag2 = Math.max((menu.top - controls.bottom) * 0.55, 14);
+
+      // draw ropes
+      addRope(svg, pts.heroL.x,  pts.heroL.y,  pts.ctrlL.x,  pts.ctrlL.y,  sag1);
+      addRope(svg, pts.heroR.x,  pts.heroR.y,  pts.ctrlR.x,  pts.ctrlR.y,  sag1);
+      addRope(svg, pts.ctrlL2.x, pts.ctrlL2.y, pts.menuL.x,  pts.menuL.y,  sag2);
+      addRope(svg, pts.ctrlR2.x, pts.ctrlR2.y, pts.menuR.x,  pts.menuR.y,  sag2);
+
+      // draw nails at each attachment
+      Object.values(pts).forEach(p => addNail(svg, p.x, p.y));
+    }
+
+    window.addEventListener('load', drawRopes);
+    window.addEventListener('resize', drawRopes);
+    new MutationObserver(drawRopes).observe(document.getElementById('menu-display'), { childList: true });
+  </script>
 </body>
 </html>
