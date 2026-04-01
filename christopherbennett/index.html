@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahi-Market</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="top-bar">
+    Fresh catches weekly | Open Mon-Sat 8AM-7PM
+  </div>
+
+  <header class="site-header">
+    <div class="branding">
+      <img src="images/mahimahifish.png" alt="Mahi-Market Logo" class="logo" />
+      <div class="brand-text">
+        <h1>Mahi-Market</h1>
+        <p>Fresh fish to include for every lunch!</p>
+      </div>
+    </div>
+
+    <div class="search-area">
+      <input type="text" placeholder="Search seafood, meals, specials..." />
+      <button type="button">Search</button>
+    </div>
+
+    <div class="header-links">
+      Follow the Waves, Find the Fish
+    </div>
+  </header>
+
+  <nav class="menu-controls">
+    <button class="menu-btn active" data-category="breakfast">Breakfast</button>
+    <button class="menu-btn" data-category="lunch">Lunch</button>
+    <button class="menu-btn" data-category="brunch">Brunch</button>
+    <button class="menu-btn" data-category="dinner">Dinner</button>
+    <button class="menu-btn" data-category="happyHour">Happy Hour</button>
+    <button class="menu-btn" data-category="drinks">Drinks</button>
+  </nav>
+
+  <section class="hero-banner">
+    <div class="hero-overlay">
+      <h2>Our Seafood Market</h2>
+      <p>
+        Choose from a wide variety of fresh seafood, handcrafted meals,
+        and market favorites made for easy, delicious dining.
+      </p>
+    </div>
+  </section>
+
+  <main class="shop-layout">
+    <aside class="sidebar">
+      <h3>Browse Market</h3>
+
+      <div class="filter-group">
+        <h4>Popular Picks</h4>
+        <ul>
+          <li><a href="#">Fresh Catch</a></li>
+          <li><a href="#">Lunch Specials</a></li>
+          <li><a href="#">Chef Favorites</a></li>
+          <li><a href="#">Seasonal Plates</a></li>
+        </ul>
+      </div>
+
+      <div class="filter-group">
+        <h4>Featured Seafood</h4>
+        <ul>
+          <li><a href="#">Salmon</a></li>
+          <li><a href="#">Mahi Mahi</a></li>
+          <li><a href="#">Cod</a></li>
+          <li><a href="#">Halibut</a></li>
+          <li><a href="#">Shrimp</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="menu-section">
+      <div class="products-topbar">
+        <h2 id="menu-title">Menu</h2>
+
+        <div class="sort-controls">
+          <label for="sort">Sort By:</label>
+          <select id="sort">
+            <option>Featured</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Newest</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="menu-display">
+        <p>Select a category to view menu items.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
