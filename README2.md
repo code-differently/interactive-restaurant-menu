@@ -414,6 +414,26 @@ Make them fully interactive using the same pattern.
 You are not memorizing code.
 
 You are learning how websites **respond to people**.
+
+---
+
+# Reflection Answers (Safe Place)
+
+This section is for your lab reflection responses only.
+It does not affect `index.html`, `style.css`, or `script.js`.
+
+1. How did JavaScript make your webpage interactive?
+  - JavaScript made my page interactive by listening for button clicks and then changing what shows on the screen. Instead of a fixed page, the menu updates when the user clicks a category.
+2. What did `querySelectorAll()` help you do?
+  - `querySelectorAll()` helped me grab all the menu buttons at once. That made it easier to add click behavior to every button without writing separate code for each one.
+3. What is the purpose of `addEventListener()`?
+  - `addEventListener()` tells JavaScript to wait for an action, like a click. When that action happens, it runs the function I wrote.
+4. Why is storing menu data in objects and arrays useful?
+  - Storing menu data in objects and arrays keeps everything organized in one place. It also makes updates easier, because I can change data once instead of editing lots of HTML.
+5. What was the hardest part of the project?
+  - The hardest part was understanding how the button `data-category` value connects to the correct section in `menuData`. Once I saw that match, the rest made more sense.
+6. What would you add next if this were a real restaurant website?
+  - Next I would add real food photos, a contact/location section, and an online order button. I would also add a mobile-friendly reservation form.
 ````
 
 ---

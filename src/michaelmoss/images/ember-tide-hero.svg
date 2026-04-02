@@ -1,0 +1,116 @@
+<svg width="960" height="720" viewBox="0 0 960 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="480" y1="0" x2="480" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7CD5FF"/>
+      <stop offset="0.55" stop-color="#52A9DE"/>
+      <stop offset="1" stop-color="#2E6D9E"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="480" y1="370" x2="480" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1F87B9"/>
+      <stop offset="0.45" stop-color="#176A95"/>
+      <stop offset="1" stop-color="#114E72"/>
+    </linearGradient>
+    <linearGradient id="sunGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE8A7" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFD37A" stop-opacity="0.6"/>
+    </linearGradient>
+    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="720" rx="36" fill="#0F2C40"/>
+  <rect width="960" height="440" fill="url(#sky)"/>
+  <rect y="372" width="960" height="348" fill="url(#sea)"/>
+
+  <circle cx="735" cy="132" r="70" fill="url(#sunGlow)"/>
+  <circle cx="735" cy="132" r="96" fill="#FFE8A7" fill-opacity="0.3" filter="url(#softBlur)"/>
+
+  <g opacity="0.55" fill="#F5FBFF">
+    <ellipse cx="212" cy="112" rx="74" ry="24"/>
+    <ellipse cx="282" cy="116" rx="52" ry="18"/>
+    <ellipse cx="250" cy="95" rx="58" ry="21"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 24 0; 0 0" dur="12s" repeatCount="indefinite"/>
+  </g>
+
+  <g opacity="0.45" fill="#F5FBFF">
+    <ellipse cx="592" cy="172" rx="92" ry="30"/>
+    <ellipse cx="674" cy="178" rx="62" ry="22"/>
+    <ellipse cx="636" cy="152" rx="70" ry="25"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0; -28 0; 0 0" dur="14s" repeatCount="indefinite"/>
+  </g>
+
+  <path d="M0 344C130 312 246 296 352 314C482 336 618 404 768 386C846 376 905 352 960 328V372H0V344Z" fill="#71C6EF" fill-opacity="0.42"/>
+
+  <g>
+    <path d="M-50 468C74 432 168 426 276 445C386 464 474 498 594 490C712 482 814 436 1010 462V730H-50V468Z" fill="#0A4C70" fill-opacity="0.58"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0; -18 0; 0 0" dur="8s" repeatCount="indefinite"/>
+  </g>
+
+  <g>
+    <path d="M-60 510C50 486 154 480 264 498C370 516 462 550 574 544C698 536 812 488 1030 514V730H-60V510Z" fill="#0B5C85" fill-opacity="0.72"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 24 0; 0 0" dur="6.4s" repeatCount="indefinite"/>
+  </g>
+
+  <g>
+    <path d="M-70 560C46 538 160 542 270 563C390 586 474 624 596 614C734 603 848 548 1030 575V730H-70V560Z" fill="#1473A4" fill-opacity="0.84"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0; -32 0; 0 0" dur="5.2s" repeatCount="indefinite"/>
+  </g>
+
+  <path d="M-40 650C118 610 240 608 378 630C490 648 612 676 744 662C846 650 912 624 1004 612V732H-40V650Z" fill="#E6C28A" fill-opacity="0.96"/>
+  <path d="M-30 676C126 646 238 644 370 664C498 684 628 706 746 694C854 684 924 664 996 654V732H-30V676Z" fill="#DDAE73" fill-opacity="0.8"/>
+
+  <g>
+    <ellipse cx="782" cy="652" rx="108" ry="26" fill="#9A6A43" fill-opacity="0.28"/>
+    <rect x="702" y="572" width="160" height="24" rx="10" fill="#2A323A"/>
+    <rect x="716" y="548" width="132" height="20" rx="8" fill="#3A444E"/>
+    <rect x="712" y="578" width="8" height="70" rx="4" fill="#434F5A"/>
+    <rect x="844" y="578" width="8" height="70" rx="4" fill="#434F5A"/>
+    <rect x="760" y="578" width="8" height="62" rx="4" fill="#434F5A"/>
+    <rect x="802" y="578" width="8" height="62" rx="4" fill="#434F5A"/>
+    <rect x="738" y="540" width="86" height="8" rx="4" fill="#616F7D"/>
+
+    <ellipse cx="782" cy="572" rx="44" ry="9" fill="#FF7C2A" fill-opacity="0.25"/>
+    <ellipse cx="782" cy="572" rx="64" ry="15" fill="#FF9A3D" fill-opacity="0.2"/>
+    <g>
+      <circle cx="762" cy="571" r="3" fill="#FFB347"/>
+      <circle cx="774" cy="569" r="3" fill="#FFC862"/>
+      <circle cx="788" cy="571" r="3" fill="#FFC862"/>
+      <circle cx="801" cy="569" r="3" fill="#FFB347"/>
+      <circle cx="813" cy="571" r="3" fill="#FFC862"/>
+    </g>
+    <g opacity="0.95">
+      <path d="M782 576C796 546 821 528 830 494C806 502 790 521 782 538C774 520 757 501 734 492C742 527 767 546 782 576Z" fill="#FF5E22"/>
+      <path d="M768 576C777 553 792 538 798 511C783 518 773 532 768 544C762 532 752 521 739 515C744 539 758 552 768 576Z" fill="#FF8A2E"/>
+      <path d="M798 576C806 555 820 541 825 517C812 524 803 536 798 547C793 536 784 526 772 520C777 543 789 555 798 576Z" fill="#FF8A2E"/>
+      <path d="M782 570C789 553 801 543 805 524C795 529 788 537 782 548C777 537 770 529 760 525C764 543 774 553 782 570Z" fill="#FFE07A"/>
+    </g>
+
+    <g fill="#D7E3EC" fill-opacity="0.45">
+      <ellipse cx="806" cy="518" rx="12" ry="18"/>
+      <ellipse cx="824" cy="496" rx="16" ry="22"/>
+      <ellipse cx="842" cy="468" rx="18" ry="25"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 8 -14; 0 -28" dur="2.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.45;0.3;0" dur="2.8s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <g>
+    <path d="M486 414L554 516H418L486 414Z" fill="#F66A3A"/>
+    <path d="M486 414L486 516L554 516L486 414Z" fill="#DE4E2A"/>
+    <rect x="476" y="516" width="18" height="118" rx="8" fill="#EAC8A1"/>
+    <path d="M494 540C532 534 558 547 584 560" stroke="#EAC8A1" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="486" cy="640" rx="98" ry="18" fill="#0C3E5A" fill-opacity="0.45"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 9; 0 0" dur="3.6s" repeatCount="indefinite"/>
+  </g>
+
+  <g stroke="#B4E5FF" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round">
+    <path d="M130 596C168 580 210 580 248 596"/>
+    <path d="M270 612C302 597 338 597 370 612"/>
+    <path d="M650 610C692 590 734 590 776 610"/>
+    <path d="M760 588C792 575 824 575 856 588"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 18 0; 0 0" dur="4.5s" repeatCount="indefinite"/>
+  </g>
+
+  <text x="74" y="668" fill="#EAF9FF" fill-opacity="0.92" font-family="Georgia, serif" font-size="52" letter-spacing="2">BEACHSIDE &amp; TIDES</text>
+</svg>
