@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Restaurant Menu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header class="hero">
+
+    <img src="images/restuarant.png" alt="Restaurant food" class="hero-img">
+
+    <h1>Sunset Bistro</h1>
+    <p>Serving Flavor from Sunrise to Sunset</p>
+
+  </header>
+
+  <section class="menu-controls">
+    <button class="menu-btn" data-category="breakfast">Breakfast</button>
+    <button class="menu-btn" data-category="lunch">Lunch</button>
+    <button class="menu-btn" data-category="brunch">Brunch</button>
+    <button class="menu-btn" data-category="dinner">Dinner</button>
+    <button class="menu-btn" data-category="happyHour">Happy Hour</button>
+    <button class="menu-btn" data-category="drinks">Drinks</button>
+     <button class="menu-btn" data-category="kids">Kids</button>
+  </section>
+
+  <main class="menu-section">
+    <h2 id="menu-title">Menu</h2>
+
+    <div id="menu-display">
+      <p>Select a category to view menu items.</p>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
