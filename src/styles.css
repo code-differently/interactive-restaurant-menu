@@ -89,3 +89,21 @@ body {
   font-weight: bold;
   color: #d97706;
 }
+
+.menu-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.weekend-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  background-color: #fff3cd;
+  color: #8a5a00;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+}
