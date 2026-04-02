@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gangstaneli Café</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Loading page -->
+ 
+<div id="loader">
+  <img src="GangstaneliCafe.png" alt="Gangstaneli Logo" class="loader-logo-img">
+</div>
+
+  <!-- Glowing cursor -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <header>
+    
+
+  <!-- NAV STAR LAYER -->
+  <div class="nav-stars">
+    <div class="star s1"></div>
+    <div class="star s2"></div>
+    <div class="star s3"></div>
+    <div class="star s4"></div>
+    <div class="star s5"></div>
+  </div>
+
+  <div class="nav">
+
+    <!-- LOGO WITH STARS -->
+    <div class="brand">
+      <div class="logo-container">
+
+        <img src="GangstaneliCafe.png" class="logo-img">
+
+        <!-- DIAMONDS -->
+        <div class="diamond d1"></div>
+        <div class="diamond d2"></div>
+        <div class="diamond d3"></div>
+        <div class="diamond d4"></div>
+
+        <!-- LOGO STARS -->
+        <div class="star ls1"></div>
+        <div class="star ls2"></div>
+        <div class="star ls3"></div>
+
+      </div>
+
+      <div>
+        <h1 class="gradient-text">Gangstaneli Café</h1>
+        <p>Luxury bites ✨</p>
+      </div>
+    </div>
+
+    <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#breakfast">Breakfast</a></li>
+          <li><a href="#brunch">Brunch</a></li>
+          <li><a href="#mains">Mains</a></li>
+          <li><a href="#sides">Sides</a></li>
+          <li><a href="#drinks">Drinks</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+     
+
+      <!-- Cart button -->
+      <button class="cart-btn" id="toggleCartBtn">Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-panel">
+        <h2>
+          A <span class="gradient-text">pink-luxe café</span> experience
+          made to comfort the soul.
+        </h2>
+        <p>
+          Signature brunch, glossy drinks, glam comfort meals, and a full menu
+          built with style. Gangstaneli Café brings cozy elegance, bold flavor,
+          and a premium feel all in one place.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#breakfast"><button class="btn-primary">Explore Menu</button></a>
+          <a href="#about"><button class="btn-secondary">Our Story</button></a>
+        </div>
+      </div>
+
+      <div class="hero-image-wrap">
+        <img src="burger.png" alt="Gangstaneli Signature Burger" />
+      </div>
+    </section>
+
+    <section id="breakfast">
+      <h2 class="section-title gradient-text">Breakfast & Brunch</h2>
+      <p class="section-sub">Soft mornings, rich flavors, and signature café comfort.</p>
+
+      <div class="menu-grid">
+        <div class="card">
+          <img src="toast.png" alt="Avocado Elite Toast" />
+          <div class="card-content">
+            <h3>Avocado Elite Toast</h3>
+            <p>Fresh avocado layered on artisan toast with premium toppings and luxe presentation.</p>
+            <div class="price-row">
+              <span class="price">$12</span>
+              <button class="add-btn" onclick="addToCart('Avocado Elite Toast', 12)">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="waffles.png" alt="Golden Berry Waffles" />
+          <div class="card-content">
+            <h3>Golden Berry Waffles</h3>
+            <p>Golden waffles topped with berries, glossy sweetness, and a smooth café finish.</p>
+            <div class="price-row">
+              <span class="price">$14</span>
+              <button class="add-btn" onclick="addToCart('Golden Berry Waffles', 14)">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="croissant.png" alt="Luxury Egg Croissant" />
+          <div class="card-content">
+            <h3>Luxury Egg Croissant</h3>
+            <p>Flaky croissant stacked with rich egg filling and polished brunch energy.</p>
+            <div class="price-row">
+              <span class="price">$11</span>
+              <button class="add-btn" onclick="addToCart('Luxury Egg Croissant', 11)">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="pancakes.png" alt="Strawberry Velvet Pancakes" />
+          <div class="card-content">
+            <h3>Strawberry Velvet Pancakes</h3>
+            <p>Pink-toned pancakes with strawberry richness and a soft velvet finish.</p>
+            <div class="price-row">
+              <span class="price">$15</span>
+              <button class="add-btn" onclick="addToCart('Strawberry Velvet Pancakes', 15)">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="brunch">
+  <h2 class="section-title gradient-text">Brunch Specials</h2>
+  <p class="section-sub">Midday luxury bites with bold flavor and signature style.</p>
+
+  <div class="menu-grid">
+
+    <div class="card">
+      <img src="wrap.png" alt="Pink Chicken Wrap" />
+      <div class="card-content">
+        <h3>Pink Chicken Wrap</h3>
+        <p>Grilled chicken wrapped in a soft tortilla with signature pink sauce and fresh toppings.</p>
+        <div class="price-row">
+          <span class="price">$13</span>
+          <button class="add-btn" onclick="addToCart('Pink Chicken Wrap', 13)">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="smoothiebowl.png" alt="Berry Glow Bowl" />
+      <div class="card-content">
+        <h3>Berry Glow Bowl</h3>
+        <p>A vibrant bowl packed with berries, granola, and a smooth creamy base.</p>
+        <div class="price-row">
+          <span class="price">$12</span>
+          <button class="add-btn" onclick="addToCart('Berry Glow Bowl', 12)">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="croissant.png" alt="Luxury Egg Croissant" />
+      <div class="card-content">
+        <h3>Luxury Egg Croissant</h3>
+        <p>Flaky croissant filled with eggs, cheese, and rich brunch flavor.</p>
+        <div class="price-row">
+          <span class="price">$11</span>
+          <button class="add-btn" onclick="addToCart('Luxury Egg Croissant', 11)">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="pancakes.png" alt="Strawberry Velvet Pancakes" />
+      <div class="card-content">
+        <h3>Strawberry Velvet Pancakes</h3>
+        <p>Soft pink pancakes stacked with strawberry sweetness and luxe presentation.</p>
+        <div class="price-row">
+          <span class="price">$15</span>
+          <button class="add-btn" onclick="addToCart('Strawberry Velvet Pancakes', 15)">Add</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    <section id="mains">
+      <h2 class="section-title gradient-text">Mains</h2>
+      <p class="section-sub">Signature plates with a glam twist.</p>
+
+      <div class="menu-grid">
+        <div class="card">
+          <img src="burger.png" alt="Gangstaneli Signature Burger" />
+          <div class="card-content">
+            <h3>Gangstaneli Signature Burger</h3>
+            <p>A bold stacked burger with premium detail, glossy flavor, and statement presentation.</p>
+            <div class="price-row">
+              <span class="price">$18</span>
+              <button class="add-btn" onclick="addToCart('Gangstaneli Signature Burger', 18)">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="pasta.png" alt="Steakhouse Cream Pasta" />
+          <div class="card-content">
+            <h3>Steakhouse Cream Pasta</h3>
+            <p>Creamy pasta with steakhouse-inspired richness and indulgent café comfort.</p>
+            <div class="price-row">
+              <span class="price">$20</span>
+              <button class="add-btn" onclick="addToCart('Steakhouse Cream Pasta', 20)">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="salmon.png" alt="Honey Glazed Salmon" />
+          <div class="card-content">
+            <h3>Honey Glazed Salmon</h3>
+            <p>Glossy honey-glazed salmon served with a balanced, elegant finish.</p>
+            <div class="price-row">
+              <span class="price">$24</span>
+              <button class="add-btn" onclick="addToCart('Honey Glazed Salmon', 24)">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="veggiebowl.png" alt="Signature Veggie Bowl" />
+          <div class="card-content">
+            <h3>Signature Veggie Bowl</h3>
+            <p>A colorful bowl layered with fresh vegetables and a clean luxury feel.</p>
+            <div class="price-row">
+              <span class="price">$16</span>
+              <button class="add-btn" onclick="addToCart('Signature Veggie Bowl', 16)">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sides">
+      <h2 class="section-title gradient-text">Sides & Small Plates</h2>
+      <p class="section-sub">Perfect add-ons with big personality.</p>
+
+      <div class="menu-grid">
+        <div class="card">
+          <img src="sliders.png" alt="Mini Luxe Sliders" />
+          <div class="card-content">
+            <h3>Mini Luxe Sliders</h3>
+            <p>Mini sliders with rich flavor and a fun signature Gangstaneli look.</p>
+            <div class="price-row">
+              <span class="price">$13</span>
+              <button class="add-btn" onclick="addToCart('Mini Luxe Sliders', 13)">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="loadedfries.png" alt="Loaded Signature Fries" />
+          <div class="card-content">
+            <h3>Loaded Signature Fries</h3>
+            <p>Golden fries loaded with indulgent toppings and café-style flair.</p>
+            <div class="price-row">
+              <span class="price">$10</span>
+              <button class="add-btn" onclick="addToCart('Loaded Signature Fries', 10)">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="cheesybites.png" alt="Crispy Cheese Bites" />
+          <div class="card-content">
+            <h3>Crispy Cheese Bites</h3>
+            <p>Crispy, melty, bite-sized comfort with a luxe snack feel.</p>
+            <div class="price-row">
+              <span class="price">$9</span>
+              <button class="add-btn" onclick="addToCart('Crispy Cheese Bites', 9)">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="soup.png" alt="Creamy Tomato Bliss" />
+          <div class="card-content">
+            <h3>Creamy Tomato Bliss</h3>
+            <p>Silky tomato soup with creamy depth and soft comfort energy.</p>
+            <div class="price-row">
+              <span class="price">$8</span>
+              <button class="add-btn" onclick="addToCart('Creamy Tomato Bliss', 8)">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="drinks">
+      <h2 class="section-title gradient-text">Drinks</h2>
+      <p class="section-sub">Refreshers, café favorites, and iconic signature sips.</p>
+
+      <div class="menu-grid">
+        <div class="card">
+          <img src="mimosa.png" alt="Gangstaneli Mimosa" />
+          <div class="card-content">
+            <h3>Gangstaneli Mimosa</h3>
+            <p>A sparkling signature drink with glam brunch energy and a standout finish.</p>
+            <div class="price-row">
+              <span class="price">$12</span>
+              <button class="add-btn" onclick="addToCart('Gangstaneli Mimosa', 12)">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="latte.png" alt="Iced Vanilla Latte" />
+          <div class="card-content">
+            <h3>Iced Vanilla Latte</h3>
+            <p>Smooth espresso, vanilla sweetness, and chilled café polish.</p>
+            <div class="price-row">
+              <span class="price">$7</span>
+              <button class="add-btn" onclick="addToCart('Iced Vanilla Latte', 7)">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="lemonade.png" alt="Pink Lemonade" />
+          <div class="card-content">
+            <h3>Pink Lemonade</h3>
+            <p>Bright, sweet, and refreshing with the perfect signature pink glow.</p>
+            <div class="price-row">
+              <span class="price">$6</span>
+              <button class="add-btn" onclick="addToCart('Pink Lemonade', 6)">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="smoothie.png" alt="Berry Luxe Smoothie" />
+          <div class="card-content">
+            <h3>Berry Luxe Smoothie</h3>
+            <p>A creamy berry smoothie with vibrant color and a rich luxe finish.</p>
+            <div class="price-row">
+              <span class="price">$8</span>
+              <button class="add-btn" onclick="addToCart('Berry Luxe Smoothie', 8)">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title gradient-text">About</h2>
+      <div class="about">
+        Gangstaneli Café is built around bold feminine style, luxury comfort food,
+        and a polished digital experience. The brand blends pink glam aesthetics
+        with memorable signature menu items, creating a café that feels stylish,
+        elevated, and fun.
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title gradient-text">Contact</h2>
+      <div class="contact">
+        For reservations, events, collaborations, or catering inquiries, reach out
+        to Gangstaneli Café. A luxe experience deserves luxe service.
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart / checkout panel -->
+  <aside class="cart-panel" id="cartPanel">
+    <h3 class="gradient-text">Your Cart</h3>
+    <div id="cartItems">
+      <div class="empty-cart">Your cart is empty.</div>
+    </div>
+    <div class="cart-total">
+      <span>Total</span>
+      <span>$<span id="cartTotal">0</span></span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Checkout</button>
+  </aside>
+
+  <footer>
+    © 2026 Gangstaneli Café — pink luxury served daily.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
