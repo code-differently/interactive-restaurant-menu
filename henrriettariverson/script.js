@@ -175,7 +175,7 @@ function displayMenu(category) {
     const menuItem = document.createElement("div");
     menuItem.classList.add("menu-item");
 
-    /* Popular badge */
+    /* Creating the Popular badge */
     const popularLabel = item.popular ? "<span class='badge'>⭐ Popular</span>" : "";
 
     menuItem.innerHTML = `

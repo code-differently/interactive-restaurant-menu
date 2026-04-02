@@ -53,7 +53,7 @@ body {
 .menu-btn {
   padding: 12px 18px;
   border: none;
-  background-color: #ff6f61; /* sunset coral */
+  background-color: #ff6f61; 
   color: rgb(13, 13, 13);
   border-radius: 8px;
   cursor: pointer;
@@ -61,11 +61,11 @@ body {
 }
 
 .menu-btn:hover {
-  background-color: #ff9a5a; /* warm orange */
+  background-color: #ff9a5a; 
 }
 
 .menu-btn.active {
-  background-color: #6a4c93; /* sunset purple */
+  background-color: #6a4c93;
 }
 
 /* MENU SECTION */
