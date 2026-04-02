@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Krusty Krab Menu</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <div id="page-wrap">
+
+        <header class="hero" id="hero">
+            <h1>Krusty Krab</h1>
+            <p>Come spend your money here!</p>
+        </header>
+
+        <section class="menu-controls" id="controls">
+            <button class="menu-btn active" data-category="breakfast">Breakfast</button>
+            <button class="menu-btn" data-category="lunch">Lunch</button>
+            <button class="menu-btn" data-category="brunch">Brunch</button>
+            <button class="menu-btn" data-category="dinner">Dinner</button>
+            <button class="menu-btn" data-category="dessert">Dessert</button>
+            <button class="menu-btn" data-category="happyHour">Happy Hour</button>
+            <button class="menu-btn" data-category="drinks">Drinks</button>
+        </section>
+
+        <main class="menu-section" id="menu-board">
+            <h2 id="menu-title">Menu</h2>
+            <div id="menu-display"></div>
+        </main>
+
+        <svg id="rope-overlay" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const svg = document.getElementById('rope-overlay');
+
+        /* Returns the element's bounding box in page coordinates (not viewport) */
+        function pageBox(id) {
+            const el = document.getElementById(id);
+            const r = el.getBoundingClientRect();
+            const sy = window.scrollY;
+            const sx = window.scrollX;
+            return {
+                top: r.top + sy,
+                bottom: r.bottom + sy,
+                left: r.left + sx,
+                right: r.right + sx,
+            };
+        }
+
+        /* Draws a rope segment with a visible catenary sag between two nail points */
+        function rope(x1, y1, x2, y2) {
+            const SAG = 35;
+            const d = `M ${x1} ${y1} C ${x1} ${y1 + SAG} , ${x2} ${y2 - SAG} , ${x2} ${y2}`;
+
+            /* Dark base strand */
+            const base = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            base.setAttribute('d', d);
+            base.setAttribute('fill', 'none');
+            base.setAttribute('stroke', '#3d1f05');
+            base.setAttribute('stroke-width', '5');
+            base.setAttribute('stroke-linecap', 'round');
+            svg.appendChild(base);
+
+            /* Lighter highlight strand for texture */
+            const hi = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            hi.setAttribute('d', d);
+            hi.setAttribute('fill', 'none');
+            hi.setAttribute('stroke', '#9B6E3C');
+            hi.setAttribute('stroke-width', '2');
+            hi.setAttribute('stroke-linecap', 'round');
+            hi.setAttribute('stroke-dasharray', '5 8');
+            svg.appendChild(hi);
+        }
+
+        /* Draws a nail (screw head) at the given page coordinates */
+        function nail(x, y) {
+            const body = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            body.setAttribute('cx', x); body.setAttribute('cy', y); body.setAttribute('r', '7');
+            body.setAttribute('fill', '#888'); body.setAttribute('stroke', '#444'); body.setAttribute('stroke-width', '1.5');
+            svg.appendChild(body);
+
+            const shine = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            shine.setAttribute('cx', x - 2); shine.setAttribute('cy', y - 2); shine.setAttribute('r', '2.5');
+            shine.setAttribute('fill', '#ccc');
+            svg.appendChild(shine);
+        }
+
+        function drawRopes() {
+            /* Size SVG to exactly cover the full scrollable page */
+            svg.style.position = 'absolute';
+            svg.style.top = '0';
+            svg.style.left = '0';
+            svg.style.width = '100%';
+            svg.style.pointerEvents = 'none';
+            svg.style.zIndex = '999';
+            const pw = document.getElementById('page-wrap');
+            svg.style.height = pw.offsetHeight + 'px';
+            svg.setAttribute('height', pw.offsetHeight);
+
+            svg.innerHTML = '';
+
+            const h = pageBox('hero');
+            const c = pageBox('controls');
+            const m = pageBox('menu-board');
+
+            /* Nail attachment x-positions align with board corners */
+            const lx = h.left + 28;
+            const rx = h.right - 28;
+
+            /* Nail y-positions: bottom of upper board, top of lower board */
+            const heroBottomY = h.bottom - 14;
+            const ctrlTopY = c.top + 14;
+            const ctrlBottomY = c.bottom - 14;
+            const menuTopY = m.top + 14;
+
+            /* Left side rope chain */
+            rope(lx, heroBottomY, lx, ctrlTopY);
+            rope(lx, ctrlBottomY, lx, menuTopY);
+
+            /* Right side rope chain */
+            rope(rx, heroBottomY, rx, ctrlTopY);
+            rope(rx, ctrlBottomY, rx, menuTopY);
+
+            /* Nails at every attachment point */
+            nail(lx, heroBottomY);
+            nail(lx, ctrlTopY);
+            nail(lx, ctrlBottomY);
+            nail(lx, menuTopY);
+            nail(rx, heroBottomY);
+            nail(rx, ctrlTopY);
+            nail(rx, ctrlBottomY);
+            nail(rx, menuTopY);
+        }
+
+        window.addEventListener('load', drawRopes);
+        window.addEventListener('resize', drawRopes);
+
+        /* Redraw after menu content swaps (board height changes) */
+        new MutationObserver(() => {
+            setTimeout(drawRopes, 50);
+        }).observe(document.getElementById('menu-display'), { childList: true });
+    </script>
+
+</body>
+
+</html>
