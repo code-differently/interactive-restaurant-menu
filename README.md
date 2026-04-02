@@ -749,6 +749,23 @@ Answer these after completing the project:
 5. What was the hardest part of the project?
 6. What would you add next if this were a real restaurant website?
 
+## Reflection Answers
+
+Use this section for your submission responses.
+
+1. How did JavaScript make your webpage interactive?
+  - 
+2. What did `querySelectorAll()` help you do?
+  - 
+3. What is the purpose of `addEventListener()`?
+  - 
+4. Why is storing menu data in objects and arrays useful?
+  - 
+5. What was the hardest part of the project?
+  - 
+6. What would you add next if this were a real restaurant website?
+  - 
+
 ---
 
 # Challenge for Later

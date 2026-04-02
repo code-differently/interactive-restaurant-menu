@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beachside and Tides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Coastal Fire Kitchen</p>
+      <h1>Beachside and Tides</h1>
+      <p class="hero-tagline">Sun-drenched plates, open-air vibes, and coastal flavors that go all day.</p>
+    </div>
+    <div class="hero-visual">
+      <img src="images/ember-tide-hero.svg" alt="Illustrated beachside patio for Beachside and Tides" />
+    </div>
+  </header>
+
+  <section class="menu-controls">
+    <button class="menu-btn" data-category="breakfast">Breakfast</button>
+    <button class="menu-btn" data-category="lunch">Lunch</button>
+    <button class="menu-btn" data-category="brunch">Brunch</button>
+    <button class="menu-btn" data-category="dinner">Dinner</button>
+    <button class="menu-btn" data-category="happyHour">Happy Hour</button>
+    <button class="menu-btn" data-category="drinks">Drinks</button>
+    <button class="menu-btn" data-category="desserts">Desserts</button>
+    <button class="menu-btn" data-category="kidsMenu">Kids Menu</button>
+    <button class="menu-btn" data-category="seasonalSpecials">Seasonal Specials</button>
+  </section>
+
+  <main class="menu-section">
+    <h2 id="menu-title">Menu</h2>
+    <p id="menu-message" class="menu-message" aria-live="polite"></p>
+    <div id="menu-display">
+      <p>Select a category to view menu items.</p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
