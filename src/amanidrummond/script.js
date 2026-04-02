@@ -8,7 +8,7 @@ window.addEventListener("load", () => {
       loader.style.display = "none";
     }, 800); // fade out time
 
-  }, 2500); // ⬅️ how long it stays visible (2.5 seconds)
+  }, 2500); // how long it stays visible (2.5 seconds)
 });
 
 // Glowing cursor effect
