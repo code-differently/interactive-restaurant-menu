@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shipwreck Shack</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <div id="introScreen" class="intro-screen">
+    <div class="intro-content">
+      <h1>☠ Shipwreck Shack ☠</h1>
+      <p>Prepare to board...</p>
+      <button id="enterSiteBtn">Enter the Shack</button>
+    </div>
+  </div>
+
+  <!-- BACKGROUND FX -->
+  <div class="ocean-overlay"></div>
+  <div class="moon-glow"></div>
+  <div class="lighthouse-beam"></div>
+
+  <header>
+    <h1>☠ Shipwreck Shack ☠</h1>
+    <p class="subtitle">Where Every Meal Be Treasure</p>
+
+    <div class="header-buttons">
+      <button id="grogToggle">🍺 Grog Mode</button>
+      <button id="musicToggle">🎵 Music</button>
+    </div>
+  </header>
+
+  <nav class="nav-menu">
+    <button class="nav-link active" data-page="index">All</button>
+    <button class="nav-link" data-page="breakfast">Breakfast</button>
+    <button class="nav-link" data-page="lunch">Lunch</button>
+    <button class="nav-link" data-page="brunch">Brunch</button>
+    <button class="nav-link" data-page="dinner">Dinner</button>
+    <button class="nav-link" data-page="happy">Happy</button>
+    <button class="nav-link" data-page="drinks">Drinks</button>
+  </nav>
+
+  <section class="treasure-zone">
+    <button id="treasureChest" class="treasure-chest">💰</button>
+  </section>
+
+  <main>
+    <section id="menu" class="menu-container"></section>
+  </main>
+
+  <!-- AUDIO -->
+  <audio id="drinkSound"><source src="sounds/drink.mp3"></audio>
+  <audio id="coinSound"><source src="sounds/coins.mp3"></audio>
+  <audio id="bgMusic" loop><source src="sounds/sea-shanty.mp3"></audio>
+  <audio id="cannonSound"><source src="sounds/cannon.mp3"></audio>
+  <audio id="bellSound"><source src="sounds/bell.mp3"></audio>
+
+  <div id="pirateCursor" class="pirate-cursor"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
